@@ -1,25 +1,27 @@
-## AWS Amplify React+Vite Starter Template
+## Discord Integration
 
-This repository provides a starter template for creating applications using React+Vite and AWS Amplify, emphasizing easy setup for authentication, API, and database capabilities.
+I chose to integrate Discord into my IoT project to make it easier to monitor temperature and humidity without having to log in to AWS every time.
 
-## Overview
+### How It Works
 
-This template equips you with a foundational React application integrated with AWS Amplify, streamlined for scalability and performance. It is ideal for developers looking to jumpstart their project with pre-configured AWS services like Cognito, AppSync, and DynamoDB.
+I started by creating a webhook in my Discord server called `IoTBrook`. I then created an AWS Lambda function called `SendTemperatureToDiscord`.
 
-## Features
+When the ESP32 reads temperature and humidity from the DHT11 sensor, the measurements are sent via MQTT to AWS IoT Core using the topic `sensors/temperature`.
 
-- **Authentication**: Setup with Amazon Cognito for secure user authentication.
-- **API**: Ready-to-use GraphQL endpoint with AWS AppSync.
-- **Database**: Real-time database powered by Amazon DynamoDB.
+I created an IoT rule called `StoreTemperatureData`. This rule stores the measurements in DynamoDB and also triggers the Lambda function, which sends the data to Discord through the webhook.
 
-## Deploying to AWS
+### Data Flow
 
-For detailed instructions on deploying your application, refer to the [deployment section](https://docs.amplify.aws/react/start/quickstart/#deploy-a-fullstack-app-to-aws) of our documentation.
+DHT11 → ESP32 → AWS IoT Core → AWS Lambda → Discord
 
-## Security
+### Security
 
-See [CONTRIBUTING](CONTRIBUTING.md#security-issue-notifications) for more information.
+To secure the communication between the ESP32 and AWS, I use TLS encryption and certificates. I also stored the Discord webhook URL as an environment variable in AWS Lambda instead of including it directly in the source code. This keeps the webhook URL private and prevents it from being exposed on GitHub.
 
-## License
+### Results
 
-This library is licensed under the MIT-0 License. See the LICENSE file.
+I tested the integration by starting my ESP32 and checking whether the measurements appeared in Discord. I was able to see the temperature, humidity and device ID directly in my Discord channel.
+
+The integration works automatically and makes it easy to monitor sensor measurements without accessing the AWS console.
+
+By integrating Discord, I also fulfil the assignment requirement of sending collected sensor data to an external API.
