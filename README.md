@@ -36,4 +36,6 @@ I tested the integration by starting my ESP32 and checking whether the measureme
 
 The integration works automatically and makes it easy to monitor sensor measurements without accessing the AWS console.
 
-By integrating Discord, I also fulfil the assignment requirement of sending collected sensor data to an external API.
+By integrating Discord, I also fulfil the assignment requirement of sending collected sensor data to an external API. <img width="1784" height="1348" alt="discord-screenshot" src="https://github.com/user-attachments/assets/b35d2d57-6512-4ef7-add2-e943e37e7735" /> <img width="2856" height="1488" alt="Amplify" src="https://github.com/user-attachments/assets/682e1551-f130-4f09-aecd-bc3a6821fc13" />
+
+
