@@ -12,7 +12,19 @@ I created an IoT rule called `StoreTemperatureData`. This rule stores the measur
 
 ### Data Flow
 
-DHT11 → ESP32 → AWS IoT Core → AWS Lambda → Discord
+```mermaid
+graph TD
+    A[DHT11 Sensor] --> B[ESP32]
+    B -->|MQTT over TLS| C[AWS IoT Core]
+    C --> D[IoT Rule]
+    D --> E[DynamoDB]
+    D --> F[AWS Lambda]
+    F -->|Webhook| G[Discord]
+    C --> H[Amplify IoT Rule]
+    H --> I[Amplify Lambda]
+    I --> J[Amplify Dashboard]
+```
+
 
 ### Security
 
